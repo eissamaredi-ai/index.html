@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمون جامع جوشکاری | ۳۰ سوال استاندارد | Piping studio عیسی ماردی</title>
+    <meta name="description" content="آزمون جامع ۳۰ سوالی بر اساس ASME B31.3 و استانداردهای جوشکاری">
+    
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --secondary: #0099FF;
+            --accent: #00D084;
+            --warning: #FFC107;
+            --danger: #FF3B30;
+            --bg: #07111F;
+            --surface: #101827;
+            --surface-2: #1a2332;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-2: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-2: rgba(255, 255, 255, 0.15);
+            --text: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 28px;
+            --radius-full: 40px;
+            
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-floating: 0 16px 48px rgba(0, 0, 0, 0.5);
+            --shadow-glow-orange: 0 0 40px rgba(255, 107, 0, 0.3);
+            --shadow-glow-blue: 0 0 40px rgba(0, 153, 255, 0.3);
+            
+            --font-fa: 'Vazirmatn', sans-serif;
+            --font-en: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-fa);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--glass);
+            z-index: 1000;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(7, 17, 31, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        
+        nav.scrolled {
+            background: rgba(7, 17, 31, 0.98);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-stats {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .nav-stat .value {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 153, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 208, 132, 0.1) 0%, transparent 50%);
+            animation: heroGlow 15s ease infinite;
+        }
+        
+        @keyframes heroGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+        
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(20px);
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-value {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .meta-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+        
+        /* Category Filter */
+        .filter-section {
+            padding: 2rem 0;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            background: rgba(7, 17, 31, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+            scrollbar-width: none;
+        }
+        
+        .filter-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            font-family: var(--font-fa);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn:hover {
+            background: var(--glass-2);
+            border-color: var(--border-2);
+            color: var(--text);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+            box-shadow: var(--shadow-glow-orange);
+        }
+        
+        .filter-count {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-full);
+        }
+        
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+        
+        /* Question Card */
+        .question-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .question-card:hover::before {
+            opacity: 1;
+        }
+        
+        .question-card.answered {
+            border-color: var(--accent);
+        }
+        
+        .question-card.answered::before {
+            opacity: 1;
+            background: var(--accent);
+        }
+        
+        .question-card.correct {
+            border-color: var(--accent);
+            background: rgba(0, 208, 132, 0.05);
+        }
+        
+        .question-card.incorrect {
+            border-color: var(--danger);
+            background: rgba(255, 59, 48, 0.05);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .question-number {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .question-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.75rem;
+            background: var(--glass-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .question-difficulty {
+            display: flex;
+            gap: 0.25rem;
+            align-items: center;
+        }
+        
+        .difficulty-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-2);
+        }
+        
+        .difficulty-dot.active-easy { background: var(--accent); }
+        .difficulty-dot.active-medium { background: var(--warning); }
+        .difficulty-dot.active-hard { background: var(--danger); }
+        
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+        
+        .question-reference {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 153, 255, 0.1);
+            border: 1px solid rgba(0, 153, 255, 0.3);
+            border-radius: var(--radius-md);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+        
+        /* Options */
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .option:hover:not(.disabled) {
+            background: var(--surface-2);
+            border-color: var(--primary);
+            transform: translateX(-4px);
+        }
+        
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        
+        .option:hover:not(.disabled) .option-letter {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .option-text {
+            flex: 1;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background: rgba(0, 153, 255, 0.1);
+        }
+        
+        .option.selected .option-letter {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .option.correct-answer {
+            border-color: var(--accent);
+            background: rgba(0, 208, 132, 0.15);
+        }
+        
+        .option.correct-answer .option-letter {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .option.wrong-answer {
+            border-color: var(--danger);
+            background: rgba(255, 59, 48, 0.15);
+        }
+        
+        .option.wrong-answer .option-letter {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+        
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .option-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+        
+        /* Explanation */
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--surface);
+            border-right: 3px solid var(--accent);
+            border-radius: var(--radius-md);
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+        
+        .explanation-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        
+        .explanation-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 180px;
+            height: fit-content;
+        }
+        
+        .sidebar-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .score-display {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+        
+        .score-circle svg {
+            transform: rotate(-90deg);
+        }
+        
+        .score-circle-bg {
+            fill: none;
+            stroke: var(--border);
+            stroke-width: 8;
+        }
+        
+        .score-circle-fill {
+            fill: none;
+            stroke: url(#scoreGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-mono);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .score-label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* Question Navigator */
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .nav-dot {
+            aspect-ratio: 1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-dot:hover {
+            background: var(--glass-2);
+            border-color: var(--primary);
+        }
+        
+        .nav-dot.answered {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        
+        .nav-dot.current {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-glow-orange);
+        }
+        
+        .nav-dot.wrong {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: var(--font-fa);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass);
+            color: var(--text);
+        }
+        
+        .btn:hover {
+            background: var(--glass-2);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: var(--shadow-glow-orange);
+        }
+        
+        .btn-success {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+        
+        .btn-success:hover {
+            background: #00e08e;
+        }
+        
+        /* Result Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-2xl);
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-score {
+            font-family: var(--font-mono);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1.5rem 0;
+        }
+        
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .modal-stat {
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: var(--radius-md);
+        }
+        
+        .modal-stat-value {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .modal-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .question-card {
+                padding: 1.5rem;
+            }
+            
+            .nav-stats {
+                display: none;
+            }
+            
+            .question-nav {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="48" stroke="#FF6B00" stroke-width="4"/>
+                    <rect x="20" y="35" width="60" height="30" fill="#0099FF" opacity="0.3"/>
+                    <path d="M30 50 L70 50" stroke="#FF6B00" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="8" fill="#00D084"/>
+                </svg>
+                <span class="logo-text">Piping studio عیسی ماردی</span>
+            </div>
+            <div class="nav-stats">
+                <div class="nav-stat">
+                    <span>پاسخ داده:</span>
+                    <span class="value" id="answeredCount">0/30</span>
+                </div>
+                <div class="nav-stat">
+                    <span>صحیح:</span>
+                    <span class="value" id="correctCount" style="color: var(--accent);">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 1L10 5.5L15 6.5L11.5 10L12.5 15L8 12.5L3.5 15L4.5 10L1 6.5L6 5.5L8 1Z" fill="#FF6B00"/>
+                    </svg>
+                    آزمون جامع بر اساس ASME B31.3
+                </div>
+                <h1 class="hero-title">
+                    <span class="highlight">آزمون ۳۰ سوالی</span> جوشکاری
+                </h1>
+                <p class="hero-subtitle">
+                    بر اساس Table 341.3.2 و Table 341.3.3 استاندارد ASME B31.3 و ASME Section IX
+                </p>
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <span class="meta-value">30</span>
+                        <div class="meta-label">سوال</div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-value">5</span>
+                        <div class="meta-label">دسته‌بندی</div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-value">60</span>
+                        <div class="meta-label">دقیقه زمان</div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-value">75%</span>
+                        <div class="meta-label">نمره قبولی</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">
+                    همه سوالات
+                    <span class="filter-count">30</span>
+                </button>
+                <button class="filter-btn" data-filter="vt">
+                    بازرسی چشمی VT
+                    <span class="filter-count">6</span>
+                </button>
+                <button class="filter-btn" data-filter="rt">
+                    رادیوگرافی RT
+                    <span class="filter-count">6</span>
+                </button>
+                <button class="filter-btn" data-filter="ut">
+                    التراسونیک UT
+                    <span class="filter-count">6</span>
+                </button>
+                <button class="filter-btn" data-filter="mt-pt">
+                    MT و PT
+                    <span class="filter-count">6</span>
+                </button>
+                <button class="filter-btn" data-filter="mechanical">
+                    تست‌های مکانیکی
+                    <span class="filter-count">6</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-layout">
+            <!-- Questions -->
+            <div class="questions-container" id="questionsContainer">
+                <!-- Questions will be injected by JS -->
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Score Card -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="#FF6B00" stroke-width="2"/>
+                            <path d="M10 6V10L13 12" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        نمره شما
+                    </div>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <defs>
+                                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#FF6B00"/>
+                                        <stop offset="100%" stop-color="#0099FF"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="score-circle-bg" cx="60" cy="60" r="50"/>
+                                <circle class="score-circle-fill" id="scoreCircle" cx="60" cy="60" r="50" 
+                                    stroke-dasharray="314" stroke-dashoffset="314"/>
+                            </svg>
+                            <div class="score-text" id="scoreText">0%</div>
+                        </div>
+                        <div class="score-label">درصد پاسخ صحیح</div>
+                    </div>
+                    <div class="action-buttons" style="margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="submitQuiz()" style="width: 100%; justify-content: center;">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8L7 12L13 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            ثبت نهایی آزمون
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Question Navigator -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <rect x="3" y="3" width="14" height="14" stroke="#0099FF" stroke-width="2" rx="2"/>
+                            <path d="M7 7H13M7 10H13M7 13H10" stroke="#0099FF" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        ناوبری سوالات
+                    </div>
+                    <div class="question-nav" id="questionNav">
+                        <!-- Nav dots will be injected by JS -->
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; font-size: 0.75rem; color: var(--text-muted); flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 0.25rem;">
+                            <div style="width: 12px; height: 12px; background: var(--accent); border-radius: 2px;"></div>
+                            صحیح
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.25rem;">
+                            <div style="width: 12px; height: 12px; background: var(--danger); border-radius: 2px;"></div>
+                            غلط
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.25rem;">
+                            <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 2px;"></div>
+                            فعلی
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Standards Reference -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 3H16V17H4Z" stroke="#00D084" stroke-width="2"/>
+                            <path d="M7 7H13M7 10H13M7 13H10" stroke="#00D084" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        مراجع استاندارد
+                    </div>
+                    <div style="display: grid; gap: 0.5rem; font-size: 0.85rem;">
+                        <div style="padding: 0.5rem; background: var(--surface); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.75rem;">
+                            ASME B31.3
+                        </div>
+                        <div style="padding: 0.5rem; background: var(--surface); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.75rem;">
+                            ASME Sec IX
+                        </div>
+                        <div style="padding: 0.5rem; background: var(--surface); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.75rem;">
+                            ASME Sec V
+                        </div>
+                        <div style="padding: 0.5rem; background: var(--surface); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.75rem;">
+                            API 1104
+                        </div>
+                        <div style="padding: 0.5rem; background: var(--surface); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.75rem;">
+                            ISO 17637
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Result Modal -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal">
+            <div class="modal-icon">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <path d="M10 20L17 27L30 13" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2 class="modal-title">آزمون به پایان رسید!</h2>
+            <div class="modal-score" id="finalScore">0/30</div>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;" id="resultMessage"></p>
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <span class="modal-stat-value" id="statCorrect" style="color: var(--accent);">0</span>
+                    <div class="modal-stat-label">صحیح</div>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-value" id="statWrong" style="color: var(--danger);">0</span>
+                    <div class="modal-stat-label">غلط</div>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-value" id="statPercent" style="color: var(--primary);">0%</span>
+                    <div class="modal-stat-label">درصد</div>
+                </div>
+            </div>
+            <div class="action-buttons" style="justify-content: center;">
+                <button class="btn btn-primary" onclick="closeModal()">مشاهده پاسخ‌ها</button>
+                <button class="btn" onclick="resetQuiz()">شروع مجدد</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Questions Data
+        const questions = [
+            // VT Questions (1-6)
+            {
+                id: 1,
+                category: 'vt',
+                categoryName: 'بازرسی چشمی VT',
+                difficulty: 'easy',
+                reference: 'ASME B31.3 Table 341.3.2',
+                question: 'حداکثر عمق مجاز Undercut برای جوش‌های Normal Fluid Service در بازرسی چشمی چقدر است؟',
+                options: [
+                    '0.5 mm',
+                    '1 mm یا 12.5% ضخامت (هرکدام کمتر)',
+                    '2 mm',
+                    '3 mm'
+                ],
+                correct: 1,
+                explanation: 'بر اساس Table 341.3.2 استاندارد ASME B31.3، حداکثر عمق Undercut برای Normal Fluid Service برابر 1 mm یا 12.5% ضخامت دیواره (هرکدام کمتر) است. برای Severe Cyclic این مقدار صفر است.'
+            },
+            {
+                id: 2,
+                category: 'vt',
+                categoryName: 'بازرسی چشمی VT',
+                difficulty: 'medium',
+                reference: 'ASME B31.3 Table 341.3.2',
+                question: 'در بازرسی چشمی، حداکثر طول مجاز Lack of Fusion در یک جوش 300 mm چقدر است؟',
+                options: [
+                    '5 mm',
+                    '10 mm',
+                    '25 mm',
+                    'هیچ Lack of Fusion مجاز نیست'
+                ],
+                correct: 3,
+                explanation: 'Lack of Fusion (عدم ذوب) یک عیب بحرانی است و در هیچ شرایطی پذیرفته نمی‌شود. این عیب باید کاملاً حذف و جوشکاری مجدد انجام شود.'
+            },
+            {
+                id: 3,
+                category: 'vt',
+                categoryName: 'بازرسی چشمی VT',
+                difficulty: 'easy',
+                reference: 'ASME B31.3 Table 341.3.2',
+                question: 'حداکثر Reinforcement مجاز برای جوش Butt با ضخامت 10 mm در Normal Service چقدر است؟',
+                options: [
+                    '1 mm',
+                    '2 mm',
+                    '3 mm',
+                    '5 mm'
+                ],
+                correct: 2,
+                explanation: 'بر اساس Table 341.3.2، حداکثر Reinforcement (برآمدگی جوش) برای ضخامت‌های تا 12.5 mm برابر 3 mm است. Reinforcement بیش از حد باعث تمرکز تنش می‌شود.'
+            },
+            {
+                id: 4,
+                category: 'vt',
+                categoryName: 'بازرسی چشمی VT',
+                difficulty: 'medium',
+                reference: 'ISO 17637 / ASME B31.3',
+                question: 'کدام عیب زیر فقط با بازرسی چشمی قابل شناسایی نیست؟',
+                options: [
+                    'Undercut',
+                    'Porosity سطحی',
+                    'Lack of Penetration داخلی',
+                    'Overlap'
+                ],
+                correct: 2,
+                explanation: 'Lack of Penetration (عدم نفوذ) داخلی فقط با روش‌های NDT مانند RT یا UT قابل شناسایی است. VT فقط عیوب سطحی و ابعادی را نشان می‌دهد.'
+            },
+            {
+                id: 5,
+                category: 'vt',
+                categoryName: 'بازرسی چشمی VT',
+                difficulty: 'hard',
+                reference: 'ASME B31.3 Table 341.3.2',
+                question: 'برای Severe Cyclic Conditions، محدودیت Reinforcement جوش Butt چیست؟',
+                options: [
+                    'حداکثر 2 mm',
+                    'حداکثر 3 mm',
+                    'باید با سطح پایه هم‌تراز باشد (0 mm)',
+                    'حداکثر 5 mm'
+                ],
+                correct: 2,
+                explanation: 'در شرایط Severe Cyclic (بارگذاری سیکلی شدید)، جوش باید با سطح پایه هم‌تراز باشد و هیچ Reinforcement مجاز نیست. این برای جلوگیری از تمرکز تنش و خستگی است.'
+            },
+            {
+                id: 6,
+                category: 'vt',
+                categoryName: 'بازرسی چشمی VT',
+                difficulty: 'medium',
+                reference: 'ASME B31.3 Table 341.3.2',
+                question: 'حداکثر اندازه مجاز Porosity سطحی در بازرسی چشمی چقدر است؟',
+                options: [
+                    '1 mm',
+                    '1.5 mm',
+                    '2 mm',
+                    '3 mm'
+                ],
+                correct: 2,
+                explanation: 'بر اساس Table 341.3.2، حداکثر اندازه هر Porosity سطحی 2 mm است و مجموع اندازه‌های Porosity در هر 300 mm طول جوش نباید بیش از 6 mm باشد.'
+            },
+            
+            // RT Questions (7-12)
+            {
+                id: 7,
+                category: 'rt',
+                categoryName: 'رادیوگرافی RT',
+                difficulty: 'easy',
+                reference: 'ASME B31.3 Table 341.3.3',
+                question: 'حداکثر اندازه مجاز یک Indication گرد (Rounded) در RT برای ضخامت 20 mm چقدر است؟',
+                options: [
+                    '2 mm',
+                    '3 mm',
+                    '4 mm',
+                    '5 mm'
+                ],
+                correct: 2,
+                explanation: 'بر اساس Table 341.3.3، برای ضخامت‌های بین 19 تا 25 mm، حداکثر اندازه یک Indication گرد 4 mm است. این مقادیر بر اساس ضخامت قطعه متغیر است.'
+            },
+            {
+                id: 8,
+                category: 'rt',
+                categoryName: 'رادیوگرافی RT',
+                difficulty: 'medium',
+                reference: 'ASME B31.3 Table 341.3.3',
+                question: 'کدام عیب در رادیوگرافی به صورت خط تیره با لبه‌های نامنظم ظاهر می‌شود؟',
+                options: [
+                    'Porosity',
+                    'Slag Inclusion',
+                    'Crack',
+                    'Lack of Fusion'
+                ],
+                correct: 2,
+                explanation: 'ترک (Crack) در فیلم رادیوگرافی به صورت خط تیره با لبه‌های نامنظم و دندانه‌دار ظاهر می‌شود. Slag به صورت خطوط نامنظم و Porosity به صورت دایره‌های تیره دیده می‌شود.'
+            },
+            {
+                id: 9,
+                category: 'rt',
+                categoryName: 'رادیوگرافی RT',
+                difficulty: 'hard',
+                reference: 'ASME B31.3 Table 341.3.3',
+                question: 'در RT، Cluster Porosity زمانی Reject می‌شود که قطر Cluster از چه مقداری بیشتر باشد؟',
+                options: [
+                    '10 mm',
+                    '15 mm',
+                    '19 mm (3/4 inch)',
+                    '25 mm'
+                ],
+                correct: 2,
+                explanation: 'بر اساس Table 341.3.3، Cluster Porosity زمانی غیرقابل قبول است که قطر Cluster از 19 mm (3/4 inch) بیشتر باشد یا مجموع قطر حفرات در هر 300 mm از حد مجاز فراتر رود.'
+            },
+            {
+                id: 10,
+                category: 'rt',
+                categoryName: 'رادیوگرافی RT',
+                difficulty: 'easy',
+                reference: 'ASME Sec V Art 2',
+                question: 'حساسیت رادیوگرافی با چه ابزاری اندازه‌گیری می‌شود؟',
+                options: [
+                    'Densitometer',
+                    'IQI (Image Quality Indicator)',
+                    'Dosimeter',
+                    'Geiger Counter'
+                ],
+                correct: 1,
+                explanation: 'IQI (Image Quality Indicator) یا Penetrameter برای اندازه‌گیری حساسیت و کیفیت تصویر رادیوگرافی استفاده می‌شود. Densitometer برای اندازه‌گیری چگالی فیلم است.'
+            },
+            {
+                id: 11,
+                category: 'rt',
+                categoryName: 'رادیوگرافی RT',
+                difficulty: 'medium',
+                reference: 'ASME Sec V Art 2',
+                question: 'حداقل چگالی فیلم رادیوگرافی برای Single Wall Viewing چقدر باید باشد؟',
+                options: [
+                    '1.0',
+                    '1.5',
+                    '1.8',
+                    '2.0'
+                ],
+                correct: 2,
+                explanation: 'بر اساس ASME Sec V Art 2، حداقل چگالی فیلم برای Single Wall Viewing برابر 1.8 و برای Double Wall Viewing برابر 2.0 است. حداکثر چگالی معمولاً 4.0 است.'
+            },
+            {
+                id: 12,
+                category: 'rt',
+                categoryName: 'رادیوگرافی RT',
+                difficulty: 'hard',
+                reference: 'ASME B31.3 Table 341.3.3',
+                question: 'کدام نوع عیب در RT به صورت خطوط تیره مستقیم با عرض یکنواخت در مرکز جوش دیده می‌شود؟',
+                options: [
+                    'Crack طولی',
+                    'Lack of Penetration',
+                    'Slag Line',
+                    'Tungsten Inclusion'
+                ],
+                correct: 1,
+                explanation: 'Lack of Penetration (عدم نفوذ) به صورت خط تیره مستقیم با عرض یکنواخت در مرکز جوش (ریشه) ظاهر می‌شود. Crack معمولاً لبه‌های نامنظم دارد و Slag Line ممکن است منقطع باشد.'
+            },
+            
+            // UT Questions (13-18)
+            {
+                id: 13,
+                category: 'ut',
+                categoryName: 'التراسونیک UT',
+                difficulty: 'easy',
+                reference: 'ASME Sec V Art 4',
+                question: 'فرکانس معمول پروب‌های UT برای جوشکاری لوله چقدر است؟',
+                options: [
+                    '1 MHz',
+                    '2.25 MHz',
+                    '5 MHz',
+                    '10 MHz'
+                ],
+                correct: 1,
+                explanation: 'فرکانس 2.25 MHz رایج‌ترین فرکانس برای بازرسی UT جوش‌های لوله است. فرکانس‌های بالاتر حساسیت بیشتر اما نفوذ کمتر دارند.'
+            },
+            {
+                id: 14,
+                category: 'ut',
+                categoryName: 'التراسونیک UT',
+                difficulty: 'medium',
+                reference: 'ASME Sec V Art 4',
+                question: 'زاویه پروب Angle Beam برای جوش Butt با ضخامت 20 mm معمولاً چقدر است؟',
+                options: [
+                    '30 درجه',
+                    '45 درجه',
+                    '60 درجه',
+                    '70 درجه'
+                ],
+                correct: 2,
+                explanation: 'برای ضخامت‌های 12 تا 25 mm، زاویه 60 درجه (معادل 70 درجه Shear Wave در فولاد) مناسب است. برای ضخامت‌های بیشتر از زاویه 45 درجه استفاده می‌شود.'
+            },
+            {
+                id: 15,
+                category: 'ut',
+                categoryName: 'التراسونیک UT',
+                difficulty: 'hard',
+                reference: 'ASME B31.3 Table 341.3.3',
+                question: 'حداکثر طول مجاز Lack of Fusion در UT برای ضخامت 15 mm چقدر است؟',
+                options: [
+                    '6 mm',
+                    '12 mm',
+                    '19 mm',
+                    '25 mm'
+                ],
+                correct: 2,
+                explanation: 'بر اساس Table 341.3.3، حداکثر طول Lack of Fusion برای ضخامت‌های تا 19 mm برابر 19 mm (3/4 inch) است. برای ضخامت‌های بیشتر، 25% ضخامت یا 25 mm (هرکدام کمتر).'
+            },
+            {
+                id: 16,
+                category: 'ut',
+                categoryName: 'التراسونیک UT',
+                difficulty: 'medium',
+                reference: 'ASME Sec V Art 4',
+                question: 'مزیت اصلی UT نسبت به RT چیست؟',
+                options: [
+                    'مستندسازی دائمی',
+                    'بدون خطر اشعه و نتیجه فوری',
+                    'حساسیت کمتر به اپراتور',
+                    'هزینه بالاتر'
+                ],
+                correct: 1,
+                explanation: 'UT بدون خطر اشعه است، نتیجه فوری دارد و برای تشخیص ترک حساس‌تر است. اما مستندسازی دائمی ندارد و به مهارت اپراتور وابسته است.'
+            },
+            {
+                id: 17,
+                category: 'ut',
+                categoryName: 'التراسونیک UT',
+                difficulty: 'easy',
+                reference: 'ASME Sec V Art 4',
+                question: 'DAC Curve در UT برای چه منظوری استفاده می‌شود؟',
+                options: [
+                    'کالیبراسیون سرعت',
+                    'تعیین حساسیت و اندازه عیب',
+                    'اندازه‌گیری ضخامت',
+                    'تنظیم فرکانس'
+                ],
+                correct: 1,
+                explanation: 'DAC (Distance Amplitude Correction) Curve برای تصحیح افت سیگنال با افزایش فاصله و تعیین اندازه عیب استفاده می‌شود. معمولاً با سوراخ‌های Side Drilled Hole (SDH) رسم می‌شود.'
+            },
+            {
+                id: 18,
+                category: 'ut',
+                categoryName: 'التراسونیک UT',
+                difficulty: 'hard',
+                reference: 'ASME Sec V Art 4 / API 1104',
+                question: 'کدام عیب در UT با سیگنال‌های چندگانه (Multiple Echoes) مشخص می‌شود؟',
+                options: [
+                    'Crack',
+                    'Lack of Fusion',
+                    'Porosity',
+                    'Slag'
+                ],
+                correct: 2,
+                explanation: 'Porosity (تخلخل) در UT با سیگنال‌های چندگانه و کوتاه مشخص می‌شود زیرا امواج بین حفرات متعدد بازتاب می‌یابند. Crack معمولاً سیگنال تیز و واضح دارد.'
+            },
+            
+            // MT & PT Questions (19-24)
+            {
+                id: 19,
+                category: 'mt-pt',
+                categoryName: 'MT و PT',
+                difficulty: 'easy',
+                reference: 'ASME Sec V Art 6',
+                question: 'کدام روش NDT فقط برای مواد فرومغناطیس کاربرد دارد؟',
+                options: [
+                    'PT',
+                    'MT',
+                    'RT',
+                    'UT'
+                ],
+                correct: 1,
+                explanation: 'MT (Magnetic Particle Testing) فقط برای مواد فرومغناطیس مانند فولاد کربنی کاربرد دارد. برای استنلس استنلس، آلومینیوم و مس باید از PT استفاده شود.'
+            },
+            {
+                id: 20,
+                category: 'mt-pt',
+                categoryName: 'MT و PT',
+                difficulty: 'medium',
+                reference: 'ASME Sec V Art 6',
+                question: 'ترک‌های سطحی در MT با کدام جهت میدان مغناطیسی بهتر شناسایی می‌شوند؟',
+                options: [
+                    'موازی با ترک',
+                    'عمود بر ترک',
+                    '45 درجه با ترک',
+                    'جهت میدان مهم نیست'
+                ],
+                correct: 1,
+                explanation: 'ترک‌ها زمانی بهترین نمایش را دارند که میدان مغناطیسی عمود بر جهت ترک باشد. به همین دلیل معمولاً بازرسی در دو جهت عمود بر هم انجام می‌شود.'
+            },
+            {
+                id: 21,
+                category: 'mt-pt',
+                categoryName: 'MT و PT',
+                difficulty: 'hard',
+                reference: 'ASME Sec V Art 6',
+                question: 'حداقل زمان نفوذ (Dwell Time) در PT برای فولاد معمولی چقدر است؟',
+                options: [
+                    '3 دقیقه',
+                    '5 دقیقه',
+                    '10 دقیقه',
+                    '15 دقیقه'
+                ],
+                correct: 1,
+                explanation: 'حداقل زمان نفوذ برای فولاد و آلومینیوم 5 دقیقه است. برای مواد دیگر مانند استنلس استنلس و تیتانیوم 10 دقیقه و برای پلاستیک‌ها 20 دقیقه توصیه می‌شود.'
+            },
+            {
+                id: 22,
+                category: 'mt-pt',
+                categoryName: 'MT و PT',
+                difficulty: 'medium',
+                reference: 'ASME Sec V Art 7',
+                question: 'کدام نوع ذرات MT حساسیت بیشتری برای ترک‌های ریز دارد؟',
+                options: [
+                    'ذرات خشک',
+                    'ذرات مرطوب (Wet)',
+                    'هر دو یکسان هستند',
+                    'بستگی به رنگ دارد'
+                ],
+                correct: 1,
+                explanation: 'ذرات مرطوب (Wet Method) حساسیت بیشتری برای ترک‌های ریز و سطحی دارند زیرا ذرات ریزتر در سوسپانسیون معلق هستند و بهتر به ترک نفوذ می‌کنند.'
+            },
+            {
+                id: 23,
+                category: 'mt-pt',
+                categoryName: 'MT و PT',
+                difficulty: 'easy',
+                reference: 'ASME Sec V Art 6',
+                question: 'مراحل اصلی PT به ترتیب کدام است؟',
+                options: [
+                    'تمیزکاری، ظهور، نافذ، بازرسی',
+                    'تمیزکاری، نافذ، حذف اضافی، ظهور، بازرسی',
+                    'نافذ، تمیزکاری، ظهور',
+                    'تمیزکاری، نافذ، بازرسی'
+                ],
+                correct: 1,
+                explanation: 'مراحل PT: 1) تمیزکاری سطح 2) اعمال مایع نافذ (Penetrant) 3) حذف نافذ اضافی 4) اعمال ظهور دهنده (Developer) 5) بازرسی. زمان نفوذ و ظهور باید مطابق استاندارد باشد.'
+            },
+            {
+                id: 24,
+                category: 'mt-pt',
+                categoryName: 'MT و PT',
+                difficulty: 'hard',
+                reference: 'ASME Sec V Art 7',
+                question: 'حداکثر فاصله یوک (Prod Spacing) در MT چقدر باید باشد؟',
+                options: [
+                    '50 mm',
+                    '100 mm',
+                    '200 mm',
+                    '300 mm'
+                ],
+                correct: 2,
+                explanation: 'حداکثر فاصله بین Prod یا یوک در MT برابر 200 mm (8 inch) است. فاصله کمتر از 75 mm نیز توصیه نمی‌شود زیرا ممکن است باعث Arc Strike شود.'
+            },
+            
+            // Mechanical Tests (25-30)
+            {
+                id: 25,
+                category: 'mechanical',
+                categoryName: 'تست‌های مکانیکی',
+                difficulty: 'easy',
+                reference: 'ASME Sec IX QW-150',
+                question: 'هدف اصلی تست کشش (Tensile Test) در PQR چیست؟',
+                options: [
+                    'سنجش انعطاف‌پذیری',
+                    'تعیین استحکام کششی جوش',
+                    'بررسی سختی',
+                    'سنجش چقرمگی'
+                ],
+                correct: 1,
+                explanation: 'تست کشش برای تعیین استحکام کششی (Tensile Strength) ناحیه جوش استفاده می‌شود. نمونه باید حداقل برابر استحکام کششی فلز پایه مقاومت کند.'
+            },
+            {
+                id: 26,
+                category: 'mechanical',
+                categoryName: 'تست‌های مکانیکی',
+                difficulty: 'medium',
+                reference: 'ASME Sec IX QW-160',
+                question: 'در تست خمش Root Bend، کدام قسمت جوش تحت کشش قرار می‌گیرد؟',
+                options: [
+                    'سطح جوش (Face)',
+                    'ریشه جوش (Root)',
+                    'HAZ',
+                    'فلز پایه'
+                ],
+                correct: 1,
+                explanation: 'در Root Bend، ریشه جوش در سمت بیرون خم قرار می‌گیرد و تحت کشش است. این تست کیفیت ریشه جوش و نفوذ را ارزیابی می‌کند. در Face Bend، سطح جوش تحت کشش است.'
+            },
+            {
+                id: 27,
+                category: 'mechanical',
+                categoryName: 'تست‌های مکانیکی',
+                difficulty: 'hard',
+                reference: 'ASME Sec IX QW-170',
+                question: 'تست ضربه Charpy معمولاً در چه دمایی برای فولاد کربنی انجام می‌شود؟',
+                options: [
+                    'دمای محیط (20°C)',
+                    'دمای کاری minimum design metal temperature',
+                    'صفر درجه سانتیگراد',
+                    '100- درجه سانتیگراد'
+                ],
+                correct: 1,
+                explanation: 'تست ضربه در حداقل دمای طراحی فلز (MDMT) انجام می‌شود تا چقرمگی در بدترین شرایط کاری ارزیابی شود. این دما در datasheet پروژه مشخص می‌شود.'
+            },
+            {
+                id: 28,
+                category: 'mechanical',
+                categoryName: 'تست‌های مکانیکی',
+                difficulty: 'medium',
+                reference: 'ASME Sec IX QW-183',
+                question: 'در ماکرو اچ (Macro Etch)، بزرگنمایی معمول چقدر است؟',
+                options: [
+                    '1x تا 2x',
+                    '5x تا 10x',
+                    '20x تا 50x',
+                    '100x تا 500x'
+                ],
+                correct: 1,
+                explanation: 'ماکرو اچ با بزرگنمایی 5x تا 10x انجام می‌شود و برای بررسی نفوذ کامل، همپوشانی پاس‌ها و عیوب بزرگ استفاده می‌شود. میکرو اچ با بزرگنمایی 50x تا 1000x است.'
+            },
+            {
+                id: 29,
+                category: 'mechanical',
+                categoryName: 'تست‌های مکانیکی',
+                difficulty: 'hard',
+                reference: 'ASME Sec IX QW-184',
+                question: 'حداکثر سختی مجاز برای جوش فولاد کربنی در سرویس H2S (NACE) چقدر است؟',
+                options: [
+                    '200 HV',
+                    '248 HV (22 HRC)',
+                    '300 HV',
+                    '350 HV'
+                ],
+                correct: 1,
+                explanation: 'بر اساس NACE MR0175/ISO 15156، حداکثر سختی مجاز برای جلوگیری از SSC (Sulfide Stress Cracking) برابر 22 HRC یا 248 HV است. این برای سرویس‌های حاوی H2S الزامی است.'
+            },
+            {
+                id: 30,
+                category: 'mechanical',
+                categoryName: 'تست‌های مکانیکی',
+                difficulty: 'medium',
+                reference: 'ASME Sec IX QW-160',
+                question: 'معیار پذیرش در تست خمش (Bend Test) چیست؟',
+                options: [
+                    'عدم شکست نمونه',
+                    'عدم وجود ترک بیشتر از 3 mm',
+                    'زاویه خمش 180 درجه',
+                    'همه موارد'
+                ],
+                correct: 1,
+                explanation: 'معیار پذیرش در Bend Test عدم وجود هرگونه ترک یا discontinuity بیشتر از 3 mm (1/8 inch) در هر جهت پس از خمش 180 درجه است. ترک‌های کوچکتر در گوشه‌ها قابل چشم‌پوشی هستند.'
+            }
+        ];
+        
+        // State
+        let userAnswers = {};
+        let currentFilter = 'all';
+        
+        // Initialize
+        function init() {
+            renderQuestions();
+            renderNav();
+            updateProgress();
+            setupFilters();
+        }
+        
+        // Render Questions
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const filtered = currentFilter === 'all' 
+                ? questions 
+                : questions.filter(q => q.category === currentFilter);
+            
+            container.innerHTML = filtered.map(q => `
+                <div class="question-card ${userAnswers[q.id] !== undefined ? 'answered' : ''}" id="question-${q.id}">
+                    <div class="question-header">
+                        <div>
+                            <div class="question-number">سوال ${q.id} از 30</div>
+                            <div class="question-category">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                    <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                ${q.categoryName}
+                            </div>
+                        </div>
+                        <div class="question-difficulty">
+                            <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 0.5rem;">سختی:</span>
+                            ${[1, 2, 3].map(i => `
+                                <div class="difficulty-dot ${
+                                    q.difficulty === 'easy' && i === 1 ? 'active-easy' :
+                                    q.difficulty === 'medium' && i <= 2 ? 'active-medium' :
+                                    q.difficulty === 'hard' && i <= 3 ? 'active-hard' : ''
+                                }"></div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="question-text">${q.question}</div>
+                    
+                    <div class="question-reference">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M3 2H11V12H3Z" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M5 5H9M5 7H9M5 9H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        ${q.reference}
+                    </div>
+                    
+                    <div class="options-grid">
+                        ${q.options.map((opt, idx) => {
+                            const letters = ['الف', 'ب', 'ج', 'د'];
+                            let optionClass = 'option';
+                            if (userAnswers[q.id] !== undefined) {
+                                optionClass += ' disabled';
+                                if (idx === q.correct) optionClass += ' correct-answer';
+                                if (userAnswers[q.id] === idx && idx !== q.correct) optionClass += ' wrong-answer';
+                                if (userAnswers[q.id] === idx) optionClass += ' selected';
+                            }
+                            return `
+                                <div class="${optionClass}" onclick="selectAnswer(${q.id}, ${idx})">
+                                    <div class="option-letter">${letters[idx]}</div>
+                                    <div class="option-text">${opt}</div>
+                                    ${userAnswers[q.id] !== undefined && idx === q.correct ? `
+                                        <svg class="option-icon" viewBox="0 0 24 24" fill="none">
+                                            <path d="M5 12L10 17L19 7" stroke="#00D084" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    ` : ''}
+                                    ${userAnswers[q.id] === idx && idx !== q.correct ? `
+                                        <svg class="option-icon" viewBox="0 0 24 24" fill="none">
+                                            <path d="M6 6L18 18M18 6L6 18" stroke="#FF3B30" stroke-width="2.5" stroke-linecap="round"/>
+                                        </svg>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <div class="explanation ${userAnswers[q.id] !== undefined ? 'show' : ''}">
+                        <div class="explanation-title">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M9 6V9.5M9 12H9.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            توضیح و مرجع استاندارد
+                        </div>
+                        <div class="explanation-text">${q.explanation}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Render Nav
+        function renderNav() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = questions.map(q => {
+                let dotClass = 'nav-dot';
+                if (userAnswers[q.id] !== undefined) {
+                    dotClass += userAnswers[q.id] === q.correct ? ' answered' : ' wrong';
+                }
+                return `<div class="${dotClass}" onclick="scrollToQuestion(${q.id})">${q.id}</div>`;
+            }).join('');
+        }
+        
+        // Select Answer
+        function selectAnswer(questionId, optionIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            
+            userAnswers[questionId] = optionIdx;
+            renderQuestions();
+            renderNav();
+            updateProgress();
+            updateScore();
+            
+            // Scroll to explanation
+            setTimeout(() => {
+                const card = document.getElementById(`question-${questionId}`);
+                const explanation = card.querySelector('.explanation');
+                if (explanation) {
+                    explanation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }, 100);
+        }
+        
+        // Update Progress
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const percent = (answered / 30) * 100;
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('answeredCount').textContent = `${answered}/30`;
+        }
+        
+        // Update Score
+        function updateScore() {
+            let correct = 0;
+            Object.keys(userAnswers).forEach(id => {
+                const q = questions.find(x => x.id === parseInt(id));
+                if (userAnswers[id] === q.correct) correct++;
+            });
+            
+            const answered = Object.keys(userAnswers).length;
+            const percent = answered > 0 ? Math.round((correct / 30) * 100) : 0;
+            
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('scoreText').textContent = percent + '%';
+            
+            const circle = document.getElementById('scoreCircle');
+            const circumference = 314;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+        
+        // Scroll to Question
+        function scrollToQuestion(id) {
+            const card = document.getElementById(`question-${id}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.style.boxShadow = 'var(--shadow-glow-orange)';
+                setTimeout(() => {
+                    card.style.boxShadow = '';
+                }, 1500);
+            }
+        }
+        
+        // Setup Filters
+        function setupFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderQuestions();
+                });
+            });
+        }
+        
+        // Submit Quiz
+        function submitQuiz() {
+            const answered = Object.keys(userAnswers).length;
+            if (answered < 30) {
+                if (!confirm(`شما فقط به ${answered} سوال از 30 سوال پاسخ داده‌اید. آیا می‌خواهید آزمون را ثبت کنید؟`)) {
+                    return;
+                }
+            }
+            
+            let correct = 0;
+            Object.keys(userAnswers).forEach(id => {
+                const q = questions.find(x => x.id === parseInt(id));
+                if (userAnswers[id] === q.correct) correct++;
+            });
+            
+            const percent = Math.round((correct / 30) * 100);
+            
+            document.getElementById('finalScore').textContent = `${correct}/30`;
+            document.getElementById('statCorrect').textContent = correct;
+            document.getElementById('statWrong').textContent = 30 - correct;
+            document.getElementById('statPercent').textContent = percent + '%';
+            
+            let message = '';
+            if (percent >= 90) message = 'عالی! شما متخصص جوشکاری هستید.';
+            else if (percent >= 75) message = 'خوب! شما صلاحیت لازم را دارید.';
+            else if (percent >= 60) message = 'قابل قبول، اما نیاز به مطالعه بیشتر دارید.';
+            else message = 'نیاز به مطالعه مجدد فصل‌های مربوطه دارید.';
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultModal').classList.add('show');
+            
+            // Mark all questions
+            renderQuestions();
+            renderNav();
+        }
+        
+        // Close Modal
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Reset Quiz
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('resultModal').classList.remove('show');
+            renderQuestions();
+            renderNav();
+            updateProgress();
+            updateScore();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // Init
+        init();
+    </script>
+</body>
+</html>
+
